@@ -1,0 +1,45 @@
+📱 Artistcase - Mobile Access Link
+
+═══════════════════════════════════════════════════════════
+
+🔗 OPEN THIS LINK ON YOUR MOBILE DEVICE:
+
+   http://192.168.1.232:3000
+
+═══════════════════════════════════════════════════════════
+
+📋 REQUIREMENTS:
+✅ Your phone must be on the SAME Wi-Fi network as your Mac
+✅ Open the link in Safari, Chrome, or any mobile browser
+
+═══════════════════════════════════════════════════════════
+
+⚡ QUICK STEPS:
+1. Make sure your phone is connected to the same Wi-Fi
+2. Open your mobile browser (Safari, Chrome, etc.)
+3. Type or paste: http://192.168.1.232:3000
+4. Press Go/Enter
+
+═══════════════════════════════════════════════════════════
+
+💻 LOCAL ACCESS (From your Mac):
+   http://localhost:3000
+
+═══════════════════════════════════════════════════════════
+
+🌐 NETWORK IP: 192.168.1.232
+📍 PORT: 3000
+
+═══════════════════════════════════════════════════════════
+
+🎨 FEATURES:
+• TikTok-style video feed
+• Stories
+• Live streams
+• AI Assistant (YesAi)
+• Upload videos
+• Profile/Case
+• Messages
+• Playlist
+
+═══════════════════════════════════════════════════════════

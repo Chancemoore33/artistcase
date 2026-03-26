@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artistcase Screenshots</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #9333ea 0%, #7e22ce 50%, #c084fc 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 {
+            color: #9333ea;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .screenshots-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        .screenshot-item {
+            background: #f9f9f9;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+        .screenshot-item h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        .screenshot-item img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            margin-bottom: 10px;
+        }
+        .screenshot-item .info {
+            color: #666;
+            font-size: 0.9em;
+        }
+        .note {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 30px;
+            color: #856404;
+        }
+        .note strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📸 Artistcase Screenshots</h1>
+        <p class="subtitle">Web screenshots for reference (not for App Store submission)</p>
+        
+        <div class="screenshots-grid">
+            <div class="screenshot-item">
+                <h3>1. Home Feed</h3>
+                <img src="screenshot-1-home-feed.png" alt="Home Feed" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div style="display:none; color:red;">Image not found</div>
+                <div class="info">Main video feed with stories</div>
+            </div>
+            
+            <div class="screenshot-item">
+                <h3>2. Upload Page</h3>
+                <img src="screenshot-2-upload.png" alt="Upload Page" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div style="display:none; color:red;">Image not found</div>
+                <div class="info">Video upload with filters and music</div>
+            </div>
+            
+            <div class="screenshot-item">
+                <h3>3. Profile Page</h3>
+                <img src="screenshot-3-profile.png" alt="Profile Page" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div style="display:none; color:red;">Image not found</div>
+                <div class="info">User profile with uploads and liked reels</div>
+            </div>
+            
+            <div class="screenshot-item">
+                <h3>4. Messages Page</h3>
+                <img src="screenshot-4-messages.png" alt="Messages Page" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div style="display:none; color:red;">Image not found</div>
+                <div class="info">Direct messaging interface</div>
+            </div>
+            
+            <div class="screenshot-item">
+                <h3>5. Playlist Page</h3>
+                <img src="screenshot-5-playlist.png" alt="Playlist Page" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div style="display:none; color:red;">Image not found</div>
+                <div class="info">Music playlist management</div>
+            </div>
+            
+            <div class="screenshot-item">
+                <h3>6. Stories Create</h3>
+                <img src="screenshot-6-stories-create.png" alt="Stories Create" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div style="display:none; color:red;">Image not found</div>
+                <div class="info">Create stories with tags and mentions</div>
+            </div>
+        </div>
+        
+        <div class="note">
+            <strong>⚠️ Important Note:</strong>
+            These are web screenshots for reference only. For App Store submission, you need iOS Simulator screenshots:
+            <ul style="margin-top: 10px; margin-left: 20px;">
+                <li>Take screenshots in iOS Simulator (Cmd + S)</li>
+                <li>Required sizes: 1290x2796, 1242x2688, 1242x2208 pixels</li>
+                <li>Screenshots save to Desktop automatically</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

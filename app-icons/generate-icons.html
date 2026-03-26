@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artistcase Icon Generator</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #9333ea;
+            margin-bottom: 10px;
+        }
+        .icon-preview {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .icon-item {
+            text-align: center;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 8px;
+        }
+        canvas {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        button {
+            background: #9333ea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            margin: 5px;
+        }
+        button:hover {
+            background: #7e22ce;
+        }
+        .download-all {
+            background: #10b981;
+            padding: 15px 30px;
+            font-size: 16px;
+            margin: 20px 0;
+        }
+        .download-all:hover {
+            background: #059669;
+        }
+        .instructions {
+            background: #e0e7ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 Artistcase Icon Generator</h1>
+        <p>Generate all required app icons for iOS and Android</p>
+        
+        <div class="instructions">
+            <h3>Instructions:</h3>
+            <ol>
+                <li>Click "Generate All Icons" below</li>
+                <li>Each icon will download automatically</li>
+                <li>For iOS: Drag icons into Xcode → Assets.xcassets → AppIcon</li>
+                <li>For Android: Copy to android/app/src/main/res/mipmap-* folders</li>
+            </ol>
+        </div>
+
+        <button class="download-all" onclick="generateAllIcons()">Generate All Icons</button>
+        
+        <div class="icon-preview" id="iconPreview"></div>
+    </div>
+
+    <script>
+        const iconSizes = {
+            ios: [
+                { size: 1024, name: 'AppStore-1024.png', desc: 'App Store (Required)' },
+                { size: 180, name: 'iPhone-180.png', desc: 'iPhone 6 Plus+' },
+                { size: 120, name: 'iPhone-120.png', desc: 'iPhone 6' },
+                { size: 167, name: 'iPad-167.png', desc: 'iPad Pro' },
+                { size: 152, name: 'iPad-152.png', desc: 'iPad' },
+            ],
+            android: [
+                { size: 512, name: 'Android-512.png', desc: 'Google Play' },
+                { size: 192, name: 'Android-192.png', desc: 'xxxhdpi' },
+                { size: 144, name: 'Android-144.png', desc: 'xxhdpi' },
+                { size: 96, name: 'Android-96.png', desc: 'xhdpi' },
+                { size: 72, name: 'Android-72.png', desc: 'hdpi' },
+                { size: 48, name: 'Android-48.png', desc: 'mdpi' },
+            ]
+        };
+
+        function drawArtistcaseIcon(canvas, size) {
+            const ctx = canvas.getContext('2d');
+            canvas.width = size;
+            canvas.height = size;
+
+            // White/transparent background for app icon
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, size, size);
+
+            // Briefcase body with gradient (matching Logo.tsx exactly)
+            const bodyX = size * 0.15;
+            const bodyY = size * 0.25;
+            const bodyWidth = size * 0.7;
+            const bodyHeight = size * 0.6;
+            const radius = size * 0.08;
+
+            // Create gradient for briefcase
+            const briefcaseGradient = ctx.createLinearGradient(
+                bodyX, bodyY,
+                bodyX + bodyWidth, bodyY + bodyHeight
+            );
+            briefcaseGradient.addColorStop(0, '#9333ea');
+            briefcaseGradient.addColorStop(0.3, '#7e22ce');
+            briefcaseGradient.addColorStop(0.6, '#c084fc');
+            briefcaseGradient.addColorStop(1, '#f0abfc');
+
+            // Draw briefcase body
+            ctx.fillStyle = briefcaseGradient;
+            roundRect(ctx, bodyX, bodyY, bodyWidth, bodyHeight, radius);
+            ctx.fill();
+
+            // Draw depth layer (darker shadow)
+            const depthX = bodyX + size * 0.03;
+            const depthY = bodyY + size * 0.03;
+            const depthWidth = bodyWidth - size * 0.06;
+            const depthHeight = bodyHeight - size * 0.06;
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.1)';
+            roundRect(ctx, depthX, depthY, depthWidth, depthHeight, radius * 0.75);
+            ctx.fill();
+
+            // Draw handle (U-shaped, matching Logo.tsx)
+            const handleY = size * 0.25;
+            const handleX1 = size * 0.3;
+            const handleX2 = size * 0.7;
+            const handleTop = size * 0.15;
+            const handleWidth = Math.max(2, size * 0.06);
+            
+            ctx.strokeStyle = briefcaseGradient;
+            ctx.lineWidth = handleWidth;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(handleX1, handleY);
+            ctx.quadraticCurveTo(size * 0.5, handleTop, handleX2, handleY);
+            ctx.stroke();
+
+            // White triangle (centered in briefcase)
+            const centerX = size / 2;
+            const triangleTop = size * 0.4;
+            const triangleBottom = size * 0.7;
+            const triangleSize = size * 0.2;
+
+            ctx.fillStyle = 'white';
+            ctx.beginPath();
+            ctx.moveTo(centerX, triangleTop);
+            ctx.lineTo(centerX - triangleSize, triangleBottom);
+            ctx.lineTo(centerX + triangleSize, triangleBottom);
+            ctx.closePath();
+            ctx.fill();
+
+            // Inner pink triangle (inverted, matching Logo.tsx)
+            const innerTop = size * 0.5;
+            const innerBottom = size * 0.68;
+            const innerSize = size * 0.12;
+
+            const innerGradient = ctx.createLinearGradient(
+                centerX - innerSize, innerTop,
+                centerX + innerSize, innerBottom
+            );
+            innerGradient.addColorStop(0, '#ec4899');
+            innerGradient.addColorStop(1, '#f472b6');
+
+            ctx.fillStyle = innerGradient;
+            ctx.beginPath();
+            ctx.moveTo(centerX, innerTop);
+            ctx.lineTo(centerX - innerSize, innerBottom);
+            ctx.lineTo(centerX + innerSize, innerBottom);
+            ctx.closePath();
+            ctx.fill();
+        }
+
+        function roundRect(ctx, x, y, width, height, radius) {
+            ctx.beginPath();
+            ctx.moveTo(x + radius, y);
+            ctx.lineTo(x + width - radius, y);
+            ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+            ctx.lineTo(x + width, y + height - radius);
+            ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+            ctx.lineTo(x + radius, y + height);
+            ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+            ctx.lineTo(x, y + radius);
+            ctx.quadraticCurveTo(x, y, x + radius, y);
+            ctx.closePath();
+        }
+
+        function downloadIcon(size, filename) {
+            const canvas = document.createElement('canvas');
+            drawArtistcaseIcon(canvas, size);
+            
+            canvas.toBlob(function(blob) {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            });
+        }
+
+        function generateAllIcons() {
+            const allIcons = [...iconSizes.ios, ...iconSizes.android];
+            let delay = 0;
+            
+            allIcons.forEach(icon => {
+                setTimeout(() => {
+                    downloadIcon(icon.size, icon.name);
+                }, delay);
+                delay += 200; // Stagger downloads
+            });
+
+            alert(`Generating ${allIcons.length} icons...\n\nThey will download automatically.\n\nCheck your Downloads folder!`);
+        }
+
+        // Preview icons on load
+        window.onload = function() {
+            const preview = document.getElementById('iconPreview');
+            const previewSizes = [
+                { size: 1024, name: 'AppStore-1024.png', desc: 'App Store' },
+                { size: 180, name: 'iPhone-180.png', desc: 'iPhone' },
+                { size: 512, name: 'Android-512.png', desc: 'Google Play' },
+            ];
+
+            previewSizes.forEach(icon => {
+                const div = document.createElement('div');
+                div.className = 'icon-item';
+                
+                const canvas = document.createElement('canvas');
+                const displaySize = Math.min(150, icon.size);
+                canvas.width = displaySize;
+                canvas.height = displaySize;
+                canvas.style.width = displaySize + 'px';
+                canvas.style.height = displaySize + 'px';
+                drawArtistcaseIcon(canvas, icon.size);
+                
+                div.appendChild(canvas);
+                div.innerHTML += `<div><strong>${icon.name}</strong><br>${icon.desc}<br>${icon.size}x${icon.size}</div>`;
+                preview.appendChild(div);
+            });
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,570 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Performance optimizations */
+* {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+/* Optimize scrolling on mobile - iOS specific */
+body {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  /* iOS momentum scrolling */
+  -webkit-overflow-scrolling: touch;
+  /* Prevent iOS text size adjustment */
+  -webkit-text-size-adjust: 100%;
+  /* iOS font rendering optimization */
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Mobile touch optimizations */
+button, a, input[type="button"], input[type="submit"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Minimum touch target size for mobile (44x44px recommended by Apple/Google) */
+button:not(.skip-touch-target) {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Improve touch response */
+.touch-manipulation {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Optimize video rendering - iOS specific - Performance critical - Mobile App Only */
+video {
+  will-change: contents;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  /* iOS video optimizations */
+  -webkit-transform: translateZ(0);
+  /* Enable hardware acceleration on iOS */
+  -webkit-perspective: 1000;
+  /* Prevent video scaling issues on iOS */
+  object-fit: cover !important;
+  object-position: center !important;
+  /* iOS video playback optimizations */
+  playsinline: true;
+  webkit-playsinline: true;
+  /* Better performance on iOS */
+  -webkit-tap-highlight-color: transparent;
+  /* Performance: GPU acceleration */
+  -webkit-transform-style: preserve-3d;
+  /* Prevent layout shifts */
+  contain: layout style paint;
+  /* Mobile App Only - Ensure videos fit screen perfectly - NOT TOO LONG */
+  width: 100vw !important;
+  height: 100dvh !important;
+  max-width: 100vw !important;
+  max-height: 100dvh !important;
+  min-width: 100vw !important;
+  min-height: 100dvh !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Swipe navigation styles - prevent scroll during swipes */
+.swipe-container {
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
+
+.swipe-container:active {
+  touch-action: pan-y;
+}
+
+/* Prevent text selection during swipes */
+.no-select {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Custom scrollbar for better performance */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(147, 51, 234, 0.5);
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(147, 51, 234, 0.7);
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --purple-primary: #9333ea;
+  --purple-secondary: #7e22ce;
+  --purple-light: #c084fc;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  background: linear-gradient(135deg, #1a0a2e 0%, #16213e 100%);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+}
+
+body {
+  color: var(--white);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Twitch-style chat font - Roobert-like with monospace for usernames */
+.twitch-chat {
+  font-family: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.4;
+  text-shadow: 0 0 1px rgba(0, 0, 0, 0.5), 0 1px 2px rgba(0, 0, 0, 0.3);
+  letter-spacing: 0.01em;
+}
+
+/* Twitch-like monospace font for chat */
+.twitch-chat button,
+.twitch-chat .chat-word {
+  font-family: 'Courier New', Courier, 'Lucida Console', Monaco, monospace;
+  font-weight: 600;
+}
+
+/* Colorful word styling - exactly like Twitch */
+.chat-word {
+  display: inline-block;
+  padding: 2px 4px;
+  border-radius: 3px;
+  margin: 0 1px;
+  font-weight: 600;
+  text-shadow: 0 0 1px rgba(0, 0, 0, 0.5), 0 1px 2px rgba(0, 0, 0, 0.3);
+  animation: colorShift 3s infinite;
+  transition: transform 0.1s ease;
+}
+
+.chat-word:hover {
+  transform: scale(1.05);
+}
+
+@keyframes colorShift {
+  0%, 100% { 
+    background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+    color: white;
+  }
+  25% { 
+    background: linear-gradient(135deg, #4ecdc4, #44a08d);
+    color: white;
+  }
+  50% { 
+    background: linear-gradient(135deg, #ffe66d, #ffa07a);
+    color: #333;
+  }
+  75% { 
+    background: linear-gradient(135deg, #a8e6cf, #88d8a3);
+    color: #333;
+  }
+}
+
+/* Futuristic Animations */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(147, 51, 234, 0.5), 0 0 10px rgba(147, 51, 234, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(147, 51, 234, 0.8), 0 0 30px rgba(147, 51, 234, 0.5);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes gradient-text {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes holographic-bg {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(147, 51, 234, 0.7);
+  }
+  50% {
+    opacity: 0.8;
+    box-shadow: 0 0 0 10px rgba(147, 51, 234, 0);
+  }
+}
+
+/* Splash Screen Animations */
+@keyframes gridMove {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(50px, 50px);
+  }
+}
+
+@keyframes orbit {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg) translateY(-80px) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg) translateY(-80px) rotate(-360deg);
+  }
+}
+
+@keyframes splash-float {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px);
+    opacity: 0.3;
+  }
+  33% {
+    transform: translateY(-30px) translateX(20px);
+    opacity: 0.6;
+  }
+  66% {
+    transform: translateY(20px) translateX(-20px);
+    opacity: 0.4;
+  }
+}
+
+@keyframes splash-pulse-glow {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.1);
+  }
+}
+
+.animate-splash-float {
+  animation: splash-float 4s ease-in-out infinite;
+}
+
+.animate-splash-pulse-glow {
+  animation: splash-pulse-glow 3s ease-in-out infinite;
+}
+
+.animate-grid-move {
+  animation: gridMove 20s linear infinite;
+}
+
+.animate-orbit {
+  animation: orbit 3s linear infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+.animate-glow {
+  animation: glow 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-gradient-text {
+  background: linear-gradient(90deg, #9333ea, #c084fc, #9333ea);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradient-text 3s ease infinite;
+}
+
+.animate-holographic-bg {
+  background: linear-gradient(90deg, #9333ea, #7e22ce, #c084fc, #9333ea);
+  background-size: 400% 100%;
+  animation: holographic-bg 5s ease infinite;
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.3s ease-out;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.5s ease-out;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* iOS-specific optimizations */
+@supports (-webkit-touch-callout: none) {
+  /* iOS Safari specific styles */
+  /* Note: Don't set body position fixed as it breaks scrolling */
+  
+  /* iOS status bar support */
+  .ios-safe-top {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  
+  .ios-safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  
+  /* iOS home indicator support */
+  .ios-safe-left {
+    padding-left: env(safe-area-inset-left, 0px);
+  }
+  
+  .ios-safe-right {
+    padding-right: env(safe-area-inset-right, 0px);
+  }
+  
+  /* Performance optimization for iOS - selective */
+  button, .no-select {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  input, textarea, [contenteditable] {
+    -webkit-user-select: text;
+  }
+}
+
+/* Fast animations for iOS - use GPU acceleration */
+@media (prefers-reduced-motion: no-preference) {
+  .gpu-accelerated {
+    transform: translateZ(0);
+    will-change: transform;
+    -webkit-transform: translateZ(0);
+  }
+}
+
+/* iOS viewport fix */
+@viewport {
+  width: device-width;
+  initial-scale: 1;
+  maximum-scale: 5;
+  user-scalable: yes;
+}
+
+/* Optimize images for iOS */
+img {
+  -webkit-backface-visibility: hidden;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+
+/* Smooth scrolling for iOS */
+.scroll-smooth {
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+
+/* Prevent iOS zoom on double tap */
+input, textarea, select {
+  font-size: 16px; /* Prevents iOS zoom on focus */
+}
+
+/* Mobile App Only - No Desktop Support - All Styles Apply Globally for Mobile */
+input, textarea, select {
+  font-size: 16px !important; /* Critical for iOS - prevents zoom on focus */
+}
+
+/* Ensure all pages fit mobile screen */
+body {
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Full screen containers for mobile */
+.mobile-full-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100dvh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Video containers - clear and full screen - Mobile App Only */
+video {
+  object-fit: cover !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Home page video feed - ensure full screen fit - Mobile App Only */
+.swipe-container {
+  width: 100vw !important;
+  height: 100dvh !important;
+  max-width: 100vw !important;
+  max-height: 100dvh !important;
+  min-width: 100vw !important;
+  min-height: 100dvh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Each video slide in feed - exact viewport height - Mobile App Only */
+.swipe-container > div > div {
+  width: 100vw !important;
+  height: 100dvh !important;
+  max-width: 100vw !important;
+  max-height: 100dvh !important;
+  min-width: 100vw !important;
+  min-height: 100dvh !important;
+  position: absolute !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Video player wrapper - Mobile App Only */
+.swipe-container > div > div > div {
+  width: 100vw !important;
+  height: 100dvh !important;
+  max-width: 100vw !important;
+  max-height: 100dvh !important;
+  min-width: 100vw !important;
+  min-height: 100dvh !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}

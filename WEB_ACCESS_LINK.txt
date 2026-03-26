@@ -1,0 +1,55 @@
+🌐 Artistcase Web Access Links
+
+═══════════════════════════════════════════════════════════
+
+🔗 PRIMARY WEB LINKS:
+
+💻 Local Access (from this Mac):
+   http://localhost:3000
+
+📱 Network Access (from phone/other devices on same Wi-Fi):
+   http://192.168.1.232:3000
+
+═══════════════════════════════════════════════════════════
+
+✅ SERVER STATUS: Starting...
+📍 DEFAULT PORT: 3000
+🌐 NETWORK IP: 192.168.1.232
+
+═══════════════════════════════════════════════════════════
+
+📋 HOW TO ACCESS:
+
+1. Wait for the server to start (you'll see "Ready" in terminal)
+2. Open your web browser (Chrome, Safari, Firefox, etc.)
+3. Go to: http://localhost:3000
+4. Or access from any device on the same Wi-Fi: http://192.168.1.232:3000
+
+═══════════════════════════════════════════════════════════
+
+🎨 FEATURES AVAILABLE:
+• Home feed with video reels (TikTok-style)
+• Stories bar
+• Live streams with chat
+• YesAi - AI assistant
+• Upload videos
+• Profile (Case) with reels
+• Messages
+• Playlist
+• And much more!
+
+═══════════════════════════════════════════════════════════
+
+⚙️ SERVER COMMANDS:
+
+Start server: npm run dev
+Stop server: Press Ctrl+C in terminal
+Check status: lsof -ti:3000
+
+═══════════════════════════════════════════════════════════
+
+📝 NOTE: If port 3000 is busy, Next.js will automatically use
+   the next available port (3001, 3002, etc.). Check your
+   terminal output for the actual port number.
+
+═══════════════════════════════════════════════════════════

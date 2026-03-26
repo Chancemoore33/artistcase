@@ -1,0 +1,29 @@
+═══════════════════════════════════════════════════════════
+📱 ARTISTCASE - MOBILE APP LINK
+═══════════════════════════════════════════════════════════
+
+🔗 OPEN THIS URL ON YOUR PHONE:
+
+http://172.31.54.46:3000
+
+═══════════════════════════════════════════════════════════
+
+📋 INSTRUCTIONS:
+1. Make sure your phone is on the SAME Wi-Fi as your Mac
+2. Open Safari, Chrome, or any browser on your phone
+3. Type or paste the URL above
+4. The app will load!
+
+═══════════════════════════════════════════════════════════
+
+🔄 IF THAT DOESN'T WORK, TRY:
+
+http://172.31.54.46:8080
+http://172.31.54.46:8000
+
+═══════════════════════════════════════════════════════════
+
+✅ SERVER STATUS: Running on Port 3000
+📍 YOUR IP: 172.31.54.46
+
+═══════════════════════════════════════════════════════════

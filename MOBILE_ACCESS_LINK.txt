@@ -1,0 +1,45 @@
+📱 Artistcase Mobile Access Link
+
+═══════════════════════════════════════════════════════════
+
+🔗 MOBILE URL (Open on your phone):
+
+http://192.168.1.232:3000
+
+═══════════════════════════════════════════════════════════
+
+📋 REQUIREMENTS:
+• Your phone must be on the SAME Wi-Fi network as your Mac
+• Open the link in Safari, Chrome, or any browser
+
+═══════════════════════════════════════════════════════════
+
+💻 LOCAL URL (From your Mac):
+
+http://localhost:3000
+
+═══════════════════════════════════════════════════════════
+
+✅ SERVER STATUS: Starting...
+📍 PORT: 3000
+🌐 IP ADDRESS: 192.168.1.232
+
+═══════════════════════════════════════════════════════════
+
+🎨 FEATURES AVAILABLE:
+• Home feed with video reels
+• Stories bar
+• Live streams
+• YesAi - AI assistant
+• Upload videos
+• Case (Profile) with reels
+• Messages
+• Playlist
+• And much more!
+
+═══════════════════════════════════════════════════════════
+
+📝 NOTE: Make sure the dev server is running with:
+   npm run dev
+
+═══════════════════════════════════════════════════════════

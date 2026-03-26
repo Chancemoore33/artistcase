@@ -1,0 +1,90 @@
+📱 Mobile Link Troubleshooting Guide
+
+═══════════════════════════════════════════════════════════
+
+🔗 YOUR MOBILE LINK:
+   http://192.168.1.232:3000
+
+═══════════════════════════════════════════════════════════
+
+❌ IF THE LINK ISN'T WORKING, CHECK THESE:
+
+1. ✅ SERVER MUST BE RUNNING
+   - Open Terminal on your Mac
+   - Go to: cd /Users/chancemoore/Artistcase
+   - Run: npm run dev
+   - Wait until you see "✓ Ready in X seconds"
+   - DO NOT close the terminal!
+
+2. ✅ SAME WI-FI NETWORK
+   - Your phone and Mac MUST be on the same Wi-Fi network
+   - Check your phone's Wi-Fi settings
+   - Make sure both are connected to the same network
+
+3. ✅ CORRECT IP ADDRESS
+   - The IP might have changed
+   - On Mac Terminal, run: ipconfig getifaddr en0
+   - Use that IP instead of 192.168.1.232
+
+4. ✅ FIREWALL SETTINGS
+   - Mac System Settings → Network → Firewall
+   - Make sure it's not blocking Node.js
+   - Or temporarily disable firewall to test
+
+5. ✅ TEST LOCALLY FIRST
+   - Open http://localhost:3000 on your Mac
+   - If this doesn't work, the server isn't running
+   - Fix the server first, then try mobile
+
+═══════════════════════════════════════════════════════════
+
+🚀 QUICK START COMMANDS:
+
+1. Start the server:
+   cd /Users/chancemoore/Artistcase
+   npm run dev
+
+2. Check your Mac's IP address:
+   ipconfig getifaddr en0
+
+3. Use the IP address in the mobile link:
+   http://YOUR_IP_ADDRESS:3000
+
+═══════════════════════════════════════════════════════════
+
+💡 COMMON SOLUTIONS:
+
+Problem: "Can't connect" on phone
+Solution: Server not running → Start with: npm run dev
+
+Problem: "Connection refused"
+Solution: Wrong IP address → Check with: ipconfig getifaddr en0
+
+Problem: Works on Mac but not phone
+Solution: Different Wi-Fi networks → Connect both to same network
+
+Problem: Server won't start
+Solution: Check for errors in terminal, try: npm install
+
+═══════════════════════════════════════════════════════════
+
+🔍 VERIFY SERVER IS RUNNING:
+
+1. Open Terminal
+2. Run: lsof -ti:3000
+3. If you see a number, server is running
+4. If nothing, server is NOT running
+
+═══════════════════════════════════════════════════════════
+
+📝 STEP-BY-STEP:
+
+1. Open Terminal on Mac
+2. Run: cd /Users/chancemoore/Artistcase
+3. Run: npm run dev
+4. Wait for "Ready" message
+5. Get IP: ipconfig getifaddr en0
+6. On phone, open: http://IP_ADDRESS:3000
+7. Make sure phone and Mac are on same Wi-Fi
+
+═══════════════════════════════════════════════════════════
